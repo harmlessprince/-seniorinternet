@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LecturerController;
-use App\Http\Controllers\SemesterController;
-use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,25 +13,39 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', HomeController::class)->name('dashboard');
-Route::prefix('semesters')->name('semesters.')->group(function () {
-    Route::get('/', [SemesterController::class, 'index'])->name('index');
-    Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
-});
-Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('index');
-    Route::get('/{course}', [CourseController::class, 'show'])->name('show');
+// ShopSynch Mock Routes
+Route::get('/', function () {
+    return redirect()->route('dashboard');
 });
 
-Route::prefix('students')->name('students.')->group(function () {
-    Route::get('/', [StudentController::class, 'index'])->name('index');
-    Route::get('/{student}', [StudentController::class, 'show'])->name('show');
+// Merchant App (Dashboard)
+Route::prefix('merchant')->group(function () {
+    Route::get('/onboarding', function () {
+        return view('shopsynch.onboarding');
+    })->name('onboarding');
+
+    Route::get('/dashboard', function () {
+        return view('shopsynch.dashboard');
+    })->name('dashboard');
+
+    Route::get('/orders', function () {
+        return view('shopsynch.orders');
+    })->name('orders.index');
+
+    Route::get('/orders/{id}', function ($id) {
+        return view('shopsynch.order-details', ['id' => $id]);
+    })->name('orders.show');
+
+    Route::get('/settings', function () {
+        return view('shopsynch.settings');
+    })->name('settings');
 });
 
-Route::prefix('lecturers')->name('lecturers.')->group(function () {
-    Route::get('/', [LecturerController::class, 'index'])->name('index');
-    Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
-});
+// Customer App (Payment Link)
+Route::get('/p/{link_id}', function ($link_id) {
+    return view('shopsynch.checkout', ['link_id' => $link_id]);
+})->name('checkout');
 
-
-
+Route::get('/p/{link_id}/success', function ($link_id) {
+    return view('shopsynch.success', ['link_id' => $link_id]);
+})->name('checkout.success');
