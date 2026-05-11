@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LecturerController;
-use App\Http\Controllers\SemesterController;
-use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,25 +13,32 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', HomeController::class)->name('dashboard');
-Route::prefix('semesters')->name('semesters.')->group(function () {
-    Route::get('/', [SemesterController::class, 'index'])->name('index');
-    Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
-});
-Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('index');
-    Route::get('/{course}', [CourseController::class, 'show'])->name('show');
-});
+// Merchant Dashboard and Flow
+Route::get('/', function () {
+    return view('merchant.dashboard');
+})->name('merchant.dashboard');
 
-Route::prefix('students')->name('students.')->group(function () {
-    Route::get('/', [StudentController::class, 'index'])->name('index');
-    Route::get('/{student}', [StudentController::class, 'show'])->name('show');
-});
+Route::get('/merchant/onboarding', function () {
+    return view('merchant.onboarding');
+})->name('merchant.onboarding');
 
-Route::prefix('lecturers')->name('lecturers.')->group(function () {
-    Route::get('/', [LecturerController::class, 'index'])->name('index');
-    Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
-});
+Route::get('/merchant/link/create', function () {
+    return view('merchant.link_create');
+})->name('merchant.link_create');
 
+Route::get('/merchant/orders', function () {
+    return view('merchant.orders');
+})->name('merchant.orders');
 
+Route::get('/merchant/delivery-settings', function () {
+    return view('merchant.delivery_settings');
+})->name('merchant.delivery_settings');
 
+// Customer Checkout Flow
+Route::get('/p/{linkId}', function ($linkId) {
+    return view('customer.checkout', ['linkId' => $linkId]);
+})->name('customer.checkout');
+
+Route::get('/p/{linkId}/success', function ($linkId) {
+    return view('customer.success', ['linkId' => $linkId]);
+})->name('customer.success');
