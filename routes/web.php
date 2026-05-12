@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LecturerController;
-use App\Http\Controllers\SemesterController;
-use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,25 +13,40 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', HomeController::class)->name('dashboard');
-Route::prefix('semesters')->name('semesters.')->group(function () {
-    Route::get('/', [SemesterController::class, 'index'])->name('index');
-    Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
-});
-Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('index');
-    Route::get('/{course}', [CourseController::class, 'show'])->name('show');
-});
+// Dashboard
+Route::get('/', function () {
+    return view('dashboard');
+})->name('dashboard');
 
-Route::prefix('students')->name('students.')->group(function () {
-    Route::get('/', [StudentController::class, 'index'])->name('index');
-    Route::get('/{student}', [StudentController::class, 'show'])->name('show');
-});
+// Onboarding
+Route::get('/onboarding', function () {
+    return view('onboarding');
+})->name('onboarding');
 
-Route::prefix('lecturers')->name('lecturers.')->group(function () {
-    Route::get('/', [LecturerController::class, 'index'])->name('index');
-    Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
-});
+// Links
+Route::get('/links/create', function () {
+    return view('links.create');
+})->name('links.create');
 
+// Orders
+Route::get('/orders', function () {
+    return view('orders.index');
+})->name('orders.index');
 
+Route::get('/orders/{id}', function ($id) {
+    return view('orders.show', compact('id'));
+})->name('orders.show');
 
+// Settings
+Route::get('/settings/delivery', function () {
+    return view('settings.delivery');
+})->name('settings.delivery');
+
+// Customer Checkout Flow
+Route::get('/p/{id}', function ($id) {
+    return view('checkout.index', compact('id'));
+})->name('checkout.index');
+
+Route::get('/p/{id}/success', function ($id) {
+    return view('checkout.success', compact('id'));
+})->name('checkout.success');
