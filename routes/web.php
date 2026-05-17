@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\CourseController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LecturerController;
-use App\Http\Controllers\SemesterController;
-use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,25 +13,32 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', HomeController::class)->name('dashboard');
-Route::prefix('semesters')->name('semesters.')->group(function () {
-    Route::get('/', [SemesterController::class, 'index'])->name('index');
-    Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
-});
-Route::prefix('courses')->name('courses.')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('index');
-    Route::get('/{course}', [CourseController::class, 'show'])->name('show');
+// Merchant Routes
+Route::get('/', function () {
+    return redirect('/onboarding');
 });
 
-Route::prefix('students')->name('students.')->group(function () {
-    Route::get('/', [StudentController::class, 'index'])->name('index');
-    Route::get('/{student}', [StudentController::class, 'show'])->name('show');
-});
+Route::get('/onboarding', function () {
+    return view('merchant.onboarding');
+})->name('onboarding');
 
-Route::prefix('lecturers')->name('lecturers.')->group(function () {
-    Route::get('/', [LecturerController::class, 'index'])->name('index');
-    Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
-});
+Route::get('/dashboard', function () {
+    return view('merchant.dashboard');
+})->name('dashboard');
 
+Route::get('/orders', function () {
+    return view('merchant.orders');
+})->name('orders');
 
+Route::get('/settings', function () {
+    return view('merchant.settings');
+})->name('settings');
 
+// Customer Routes (Smart Links)
+Route::get('/p/{id}', function ($id) {
+    return view('customer.checkout');
+})->name('checkout');
+
+Route::get('/p/{id}/success', function ($id) {
+    return view('customer.success');
+})->name('checkout.success');
