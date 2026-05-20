@@ -38,5 +38,28 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+// ShopSynch UI/UX Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/onboarding', function () {
+        return view('shopsynch.merchant.onboarding');
+    })->name('onboarding');
+
+    Route::get('/dashboard', function () {
+        return view('shopsynch.merchant.dashboard');
+    })->name('dashboard');
+
+    Route::get('/orders', function () {
+        return view('shopsynch.merchant.orders');
+    })->name('orders');
+
+    Route::get('/settings', function () {
+        return view('shopsynch.merchant.settings');
+    })->name('settings');
+
+    // Customer facing link
+    Route::get('/p/{id}', function ($id) {
+        return view('shopsynch.customer.checkout', ['id' => $id]);
+    })->name('checkout');
+});
 
 
