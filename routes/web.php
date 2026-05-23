@@ -40,3 +40,14 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
 
 
 
+
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/onboarding', function () { return view('shopsynch.onboarding'); });
+    Route::get('/dashboard', function () { return view('shopsynch.dashboard'); });
+    Route::get('/create-link', function () { return view('shopsynch.create-link'); });
+    Route::get('/orders', function () { return view('shopsynch.orders'); });
+    Route::get('/order-details', function () { return view('shopsynch.order-details'); });
+    Route::get('/delivery-settings', function () { return view('shopsynch.delivery-settings'); });
+    Route::get('/checkout', function () { return view('shopsynch.checkout'); });
+    Route::get('/checkout-success', function () { return view('shopsynch.checkout-success'); });
+});
