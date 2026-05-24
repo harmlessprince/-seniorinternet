@@ -38,5 +38,14 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('shopsynch.dashboard.index');
+    })->name('dashboard');
+
+    Route::get('/p/{id}', function ($id) {
+        return view('shopsynch.checkout.index', compact('id'));
+    })->name('checkout');
+});
 
 
