@@ -27,5 +27,6 @@
         <server name="QUEUE_CONNECTION" value="sync"/>
         <server name="SESSION_DRIVER" value="array"/>
         <server name="TELESCOPE_ENABLED" value="false"/>
+        <server name="APP_KEY" value="base64:qbi5NaKmXarfapwhh9A8osq0pDB6YCkM2mNx7eV3oHI="/>
     </php>
 </phpunit>
