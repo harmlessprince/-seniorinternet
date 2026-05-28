@@ -38,5 +38,14 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+use App\Http\Controllers\ShopSynchController;
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/onboarding', [ShopSynchController::class, 'onboarding'])->name('onboarding');
+    Route::get('/dashboard', [ShopSynchController::class, 'dashboard'])->name('dashboard');
+    Route::get('/orders', [ShopSynchController::class, 'orders'])->name('orders');
+    Route::get('/orders/{id}', [ShopSynchController::class, 'orderDetails'])->name('order_details');
+    Route::get('/settings', [ShopSynchController::class, 'settings'])->name('settings');
+    Route::get('/p/{id}', [ShopSynchController::class, 'paymentLink'])->name('payment_link');
+});
 
 
