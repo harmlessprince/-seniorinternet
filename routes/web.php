@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+include __DIR__ . '/shopsynch.php';
 Route::get('/', HomeController::class)->name('dashboard');
 Route::prefix('semesters')->name('semesters.')->group(function () {
     Route::get('/', [SemesterController::class, 'index'])->name('index');
