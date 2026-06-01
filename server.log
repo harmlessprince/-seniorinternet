@@ -1,0 +1,12 @@
+Starting Laravel development server: http://127.0.0.1:8000
+[Mon Jun  1 22:05:09 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8000) started
+[Mon Jun  1 22:05:24 2026] 127.0.0.1:52732 Accepted
+[Mon Jun  1 22:05:25 2026] 127.0.0.1:52732 Closing
+[Mon Jun  1 22:06:12 2026] 127.0.0.1:44930 Accepted
+[Mon Jun  1 22:06:12 2026] 127.0.0.1:44930 Closing
+[Mon Jun  1 22:06:14 2026] 127.0.0.1:44932 Accepted
+[Mon Jun  1 22:06:14 2026] 127.0.0.1:44932 Closing
+[Mon Jun  1 22:06:15 2026] 127.0.0.1:44944 Accepted
+[Mon Jun  1 22:06:15 2026] 127.0.0.1:44944 Closing
+[Mon Jun  1 22:06:16 2026] 127.0.0.1:44952 Accepted
+[Mon Jun  1 22:06:16 2026] 127.0.0.1:44952 Closing

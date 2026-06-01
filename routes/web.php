@@ -38,5 +38,24 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+// ShopSynch UI/UX Pivot Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    // Flow 0: Onboarding
+    Route::view('/onboarding', 'shopsynch.onboarding')->name('onboarding');
+
+    // Flow 1: Dashboard & Create Link
+    Route::view('/dashboard', 'shopsynch.dashboard')->name('dashboard');
+    Route::view('/create-link', 'shopsynch.create-link')->name('create-link');
+
+    // Flow 2: Orders Management
+    Route::view('/orders', 'shopsynch.orders')->name('orders');
+    Route::view('/orders/{id}', 'shopsynch.order-details')->name('order-details');
+
+    // Flow 3: Settings
+    Route::view('/settings/delivery', 'shopsynch.delivery-settings')->name('delivery-settings');
+
+    // Customer-Facing Checkout (Flow 1: Payment Link)
+    Route::view('/p/{id}', 'shopsynch.checkout')->name('checkout');
+});
 
 
