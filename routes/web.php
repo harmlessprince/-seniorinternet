@@ -38,5 +38,24 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    // Merchant Routes
+    Route::prefix('merchant')->name('merchant.')->group(function () {
+        Route::view('onboarding', 'shopsynch.merchant.onboarding')->name('onboarding');
+        Route::view('dashboard', 'shopsynch.merchant.dashboard')->name('dashboard');
+        Route::view('link/create', 'shopsynch.merchant.link-create')->name('link.create');
+        Route::view('orders', 'shopsynch.merchant.orders')->name('orders');
+        Route::view('orders/details', 'shopsynch.merchant.order-details')->name('orders.details');
+        Route::view('settings', 'shopsynch.merchant.settings')->name('settings');
+    });
+
+    // Customer Routes
+    Route::prefix('p')->name('customer.')->group(function () {
+        // Assume 'xyz123' as a dummy product link ID for now in UI flow
+        Route::view('{id}', 'shopsynch.customer.checkout')->name('checkout');
+        Route::view('{id}/pay', 'shopsynch.customer.pay')->name('pay');
+        Route::view('{id}/success', 'shopsynch.customer.success')->name('success');
+    });
+});
 
 
