@@ -38,5 +38,24 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+// ShopSynch Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    // Merchant Flows
+    Route::view('/onboarding', 'shopsynch.merchant.onboarding')->name('onboarding');
+    Route::view('/dashboard', 'shopsynch.merchant.dashboard')->name('dashboard');
+    Route::view('/create-link', 'shopsynch.merchant.links.create')->name('links.create');
+
+    // Orders
+    Route::view('/orders', 'shopsynch.merchant.orders.index')->name('orders.index');
+    Route::view('/orders/{id}', 'shopsynch.merchant.orders.show')->name('orders.show');
+
+    // Settings
+    Route::view('/settings', 'shopsynch.merchant.settings.delivery.index')->name('settings.delivery');
+    Route::view('/settings/delivery', 'shopsynch.merchant.settings.delivery.index')->name('settings.delivery.index');
+    Route::view('/settings/delivery/create', 'shopsynch.merchant.settings.delivery.create')->name('settings.delivery.create');
+
+    // Customer Checkout Flow (Public link)
+    Route::view('/p/{id}', 'shopsynch.customer.checkout')->name('customer.checkout');
+});
 
 
