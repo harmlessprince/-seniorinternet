@@ -40,3 +40,39 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
 
 
 
+
+// ShopSynch Routes (WhatsApp Pivot MVP)
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+
+    // Merchant Routes
+    Route::prefix('merchant')->name('merchant.')->group(function () {
+        Route::get('/onboarding', function () {
+            return view('shopsynch.merchant.onboarding');
+        })->name('onboarding');
+
+        Route::get('/dashboard', function () {
+            return view('shopsynch.merchant.dashboard');
+        })->name('dashboard');
+
+        Route::get('/quick-link', function () {
+            return view('shopsynch.merchant.quick-link');
+        })->name('quick-link');
+
+        Route::get('/orders', function () {
+            return view('shopsynch.merchant.orders');
+        })->name('orders');
+
+        Route::get('/orders/{id}', function ($id) {
+            return view('shopsynch.merchant.order-details', ['id' => $id]);
+        })->name('order-details');
+
+        Route::get('/settings', function () {
+            return view('shopsynch.merchant.settings');
+        })->name('settings');
+    });
+
+    // Customer Checkout Route
+    Route::get('/p/{link}', function ($link) {
+        return view('shopsynch.customer.checkout', ['link' => $link]);
+    })->name('customer.checkout');
+});
