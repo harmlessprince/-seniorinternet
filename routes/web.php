@@ -38,5 +38,30 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
-
-
+// ShopSynch MVP Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/', function () {
+        return redirect()->route('shopsynch.onboarding');
+    });
+    Route::get('/onboarding', function () {
+        return view('shopsynch.onboarding');
+    })->name('onboarding');
+    Route::get('/dashboard', function () {
+        return view('shopsynch.dashboard');
+    })->name('dashboard');
+    Route::get('/create-link', function () {
+        return view('shopsynch.create-link');
+    })->name('create-link');
+    Route::get('/orders', function () {
+        return view('shopsynch.orders');
+    })->name('orders');
+    Route::get('/order-details', function () {
+        return view('shopsynch.order-details');
+    })->name('order-details');
+    Route::get('/settings', function () {
+        return view('shopsynch.settings');
+    })->name('settings');
+    Route::get('/checkout', function () {
+        return view('shopsynch.checkout');
+    })->name('checkout');
+});
