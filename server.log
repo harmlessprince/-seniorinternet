@@ -1,0 +1,24 @@
+Starting Laravel development server: http://127.0.0.1:8000
+[Sat Jul  4 22:02:25 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8000) started
+[Sat Jul  4 22:02:46 2026] 127.0.0.1:39892 Accepted
+[Sat Jul  4 22:02:47 2026] 127.0.0.1:39892 Closing
+[Sat Jul  4 22:02:48 2026] 127.0.0.1:39894 Accepted
+[Sat Jul  4 22:02:48 2026] 127.0.0.1:39894 Closing
+[Sat Jul  4 22:02:53 2026] 127.0.0.1:39898 Accepted
+[Sat Jul  4 22:02:53 2026] 127.0.0.1:39898 Closing
+[Sat Jul  4 22:03:47 2026] 127.0.0.1:51144 Accepted
+[Sat Jul  4 22:03:47 2026] 127.0.0.1:51144 Closing
+[Sat Jul  4 22:03:48 2026] 127.0.0.1:51158 Accepted
+[Sat Jul  4 22:03:48 2026] 127.0.0.1:51158 Closing
+[Sat Jul  4 22:03:53 2026] 127.0.0.1:51174 Accepted
+[Sat Jul  4 22:03:53 2026] 127.0.0.1:51174 Closing
+[Sat Jul  4 22:04:17 2026] 127.0.0.1:43050 Accepted
+[Sat Jul  4 22:04:17 2026] 127.0.0.1:43050 Closing
+[Sat Jul  4 22:04:19 2026] 127.0.0.1:43064 Accepted
+[Sat Jul  4 22:04:19 2026] 127.0.0.1:43064 Closing
+[Sat Jul  4 22:04:24 2026] 127.0.0.1:43072 Accepted
+[Sat Jul  4 22:04:24 2026] 127.0.0.1:43072 Closing
+Starting Laravel development server: http://127.0.0.1:8001
+[Sat Jul  4 22:06:34 2026] Failed to listen on 127.0.0.1:8001 (reason: Address already in use)
+Starting Laravel development server: http://127.0.0.1:8002
+[Sat Jul  4 22:06:34 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8002) started
