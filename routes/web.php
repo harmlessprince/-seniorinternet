@@ -40,3 +40,41 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
 
 
 
+
+Route::prefix('shopsynch')->group(function () {
+    Route::get('/merchant/onboarding/bank', function () {
+        return view('shopsynch.merchant.onboarding.bank');
+    })->name('shopsynch.merchant.onboarding.bank');
+
+    Route::get('/merchant/onboarding/verify', function () {
+        return view('shopsynch.merchant.onboarding.verify');
+    })->name('shopsynch.merchant.onboarding.verify');
+
+    Route::get('/merchant/dashboard', function () {
+        return view('shopsynch.merchant.dashboard');
+    })->name('shopsynch.merchant.dashboard');
+
+    Route::get('/merchant/link-create', function () {
+        return view('shopsynch.merchant.link-create');
+    })->name('shopsynch.merchant.link-create');
+
+    Route::get('/merchant/orders', function () {
+        return view('shopsynch.merchant.orders.index');
+    })->name('shopsynch.merchant.orders.index');
+
+    Route::get('/merchant/orders/{id}', function ($id) {
+        return view('shopsynch.merchant.orders.show', ['id' => $id]);
+    })->name('shopsynch.merchant.orders.show');
+
+    Route::get('/merchant/settings/delivery', function () {
+        return view('shopsynch.merchant.settings.delivery');
+    })->name('shopsynch.merchant.settings.delivery');
+
+    Route::get('/customer/checkout', function () {
+        return view('shopsynch.customer.checkout');
+    })->name('shopsynch.customer.checkout');
+
+    Route::get('/customer/success', function () {
+        return view('shopsynch.customer.success');
+    })->name('shopsynch.customer.success');
+});
