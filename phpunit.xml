@@ -19,6 +19,7 @@
     </coverage>
     <php>
         <server name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:DQzJdcJMUH+1p7jJjkrXx3YA4Bayh43lEA8bNEBdbjU="/>
         <server name="BCRYPT_ROUNDS" value="4"/>
         <server name="CACHE_DRIVER" value="array"/>
         <server name="DB_CONNECTION" value="sqlite"/>
