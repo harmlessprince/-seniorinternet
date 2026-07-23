@@ -38,5 +38,52 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+// ShopSynch MVP Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    // Merchant Flow 0: Onboarding
+    Route::get('onboarding/bank', function () {
+        return view('shopsynch.onboarding.bank');
+    })->name('onboarding.bank');
+
+    Route::get('onboarding/verify', function () {
+        return view('shopsynch.onboarding.verify');
+    })->name('onboarding.verify');
+
+    // Merchant Flow 1: Create a Quick Link
+    Route::get('dashboard', function () {
+        return view('shopsynch.dashboard');
+    })->name('dashboard');
+
+    Route::get('link/create', function () {
+        return view('shopsynch.link.create');
+    })->name('link.create');
+
+    Route::get('link/success', function () {
+        return view('shopsynch.link.success');
+    })->name('link.success');
+
+    // Merchant Flow 2: Order Management
+    Route::get('orders', function () {
+        return view('shopsynch.orders.index');
+    })->name('orders.index');
+
+    Route::get('orders/{id}', function () {
+        return view('shopsynch.orders.show');
+    })->name('orders.show');
+
+    // Merchant Flow 3: Settings - Delivery
+    Route::get('settings/delivery', function () {
+        return view('shopsynch.settings.delivery');
+    })->name('settings.delivery');
+
+    // Customer App Flow: Checkout
+    Route::get('p/success', function () {
+        return view('shopsynch.checkout.success');
+    })->name('checkout.success');
+
+    Route::get('p/{id}', function () {
+        return view('shopsynch.checkout.show');
+    })->name('checkout.show');
+});
 
 
