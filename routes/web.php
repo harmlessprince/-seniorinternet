@@ -19,6 +19,40 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', HomeController::class)->name('dashboard');
+
+// ShopSynch MVP Routes
+Route::prefix('shopsynch')->group(function () {
+    // Merchant Routes
+    Route::get('/onboarding', function () {
+        return view('shopsynch.merchant.onboarding');
+    });
+
+    Route::get('/dashboard', function () {
+        return view('shopsynch.merchant.dashboard');
+    });
+
+    Route::get('/create-link', function () {
+        return view('shopsynch.merchant.create-link');
+    });
+
+    Route::get('/orders', function () {
+        return view('shopsynch.merchant.orders');
+    });
+
+    Route::get('/delivery', function () {
+        return view('shopsynch.merchant.delivery');
+    });
+
+    // Customer Routes
+    // Note: Specific static routes must be defined before dynamic parameter routes
+    Route::get('/p/success', function () {
+        return view('shopsynch.customer.success');
+    });
+
+    Route::get('/p/{id}', function ($id) {
+        return view('shopsynch.customer.checkout');
+    });
+});
 Route::prefix('semesters')->name('semesters.')->group(function () {
     Route::get('/', [SemesterController::class, 'index'])->name('index');
     Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
