@@ -19,6 +19,41 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', HomeController::class)->name('dashboard');
+
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    Route::get('/onboarding', function () {
+        return view('shopsynch.onboarding');
+    })->name('onboarding');
+
+    Route::get('/dashboard', function () {
+        return view('shopsynch.dashboard');
+    })->name('dashboard');
+
+    Route::get('/link/create', function () {
+        return view('shopsynch.link_create');
+    })->name('link.create');
+
+    Route::get('/orders', function () {
+        return view('shopsynch.orders');
+    })->name('orders');
+
+    Route::get('/orders/{id}', function ($id) {
+        return view('shopsynch.order_details', compact('id'));
+    })->name('order.details');
+
+    Route::get('/settings', function () {
+        return view('shopsynch.settings');
+    })->name('settings');
+
+    Route::get('/p/success', function () {
+        return view('shopsynch.checkout_success');
+    })->name('checkout.success');
+
+    Route::get('/p/{id}', function ($id) {
+        return view('shopsynch.checkout', compact('id'));
+    })->name('checkout');
+});
+
 Route::prefix('semesters')->name('semesters.')->group(function () {
     Route::get('/', [SemesterController::class, 'index'])->name('index');
     Route::get('/{semester}', [SemesterController::class, 'show'])->name('show');
