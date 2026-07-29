@@ -38,5 +38,49 @@ Route::prefix('lecturers')->name('lecturers.')->group(function () {
     Route::get('/{lecturer}', [LecturerController::class, 'show'])->name('show');
 });
 
+// ShopSynch MVP Routes
+Route::prefix('shopsynch')->name('shopsynch.')->group(function () {
+    // Merchant Onboarding Flow
+    Route::get('/onboarding', function () {
+        return view('shopsynch.onboarding');
+    })->name('onboarding');
+
+    // Dashboard & Link Creation
+    Route::get('/dashboard', function () {
+        return view('shopsynch.dashboard');
+    })->name('dashboard');
+
+    Route::get('/links/create', function () {
+        return view('shopsynch.links.create');
+    })->name('links.create');
+
+    // Order Management
+    Route::get('/orders', function () {
+        return view('shopsynch.orders.index');
+    })->name('orders.index');
+
+    Route::get('/orders/{id}', function ($id) {
+        return view('shopsynch.orders.show', ['id' => $id]);
+    })->name('orders.show');
+
+    // Delivery Settings
+    Route::get('/settings/delivery', function () {
+        return view('shopsynch.settings.delivery');
+    })->name('settings.delivery');
+
+    Route::get('/settings/delivery/create', function () {
+        return view('shopsynch.settings.delivery_create');
+    })->name('settings.delivery.create');
+
+    // Customer Checkout Flow (Zero friction)
+    // IMPORTANT: Specific static route must come before dynamic parameter route
+    Route::get('/p/success', function () {
+        return view('shopsynch.customer.success');
+    })->name('customer.success');
+
+    Route::get('/p/{id}', function ($id) {
+        return view('shopsynch.customer.checkout', ['id' => $id]);
+    })->name('customer.checkout');
+});
 
 
